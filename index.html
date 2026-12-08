@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PRO HUB">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FORTNITE PRO HUB</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#121212;--panel2:#181818;--line:#292929;--muted:#858585;--text:#f4f4f4;--accent:#d7d7d7;--green:#a6e3b2}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#242424 0%,#101010 34%,#090909 72%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit} button{cursor:pointer;color:inherit}
+.app{max-width:1180px;margin:auto;padding:env(safe-area-inset-top) 22px calc(100px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:25px 0 22px;border-bottom:1px solid var(--line);gap:14px}
+.brand{font-size:13px;font-weight:850;letter-spacing:.22em}.brand span{color:#777;font-weight:500}.live{font-size:10px;letter-spacing:.14em;color:#a6e3b2;border:1px solid #31513a;border-radius:30px;padding:7px 10px}
+.hero{padding:30px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.02;letter-spacing:-.055em;margin:10px 0 8px}.hero p{margin:0;color:#969696;font-size:13px}.date{text-align:right;color:#aaa;font-size:12px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cardhead h2{font-size:12px;letter-spacing:.15em;margin:0;text-transform:uppercase}.subtle{font-size:11px;color:var(--muted)}
+.bigstat{font-size:42px;font-weight:750;letter-spacing:-.06em}.statlabel{color:#929292;font-size:11px;margin-top:3px}.statrow{display:flex;gap:24px;flex-wrap:wrap}
+.progress{height:5px;background:#292929;border-radius:8px;overflow:hidden;margin-top:16px}.progress>i{display:block;height:100%;width:0;background:#ddd;border-radius:8px;transition:width .25s}
+.tasklist{display:grid;gap:8px}.task{display:flex;align-items:center;gap:11px;padding:12px;background:#191919;border:1px solid #262626;border-radius:12px}.task.done{opacity:.52}.task.done .taskname{text-decoration:line-through}.taskicon{width:30px;height:30px;border-radius:9px;background:#242424;display:grid;place-items:center;font-size:14px}.taskname{font-size:13px;font-weight:650}.tasktime{font-size:10px;color:#999;margin-top:3px}.taskright{margin-left:auto;display:flex;align-items:center;gap:9px}.pill{font-size:10px;color:#cfcfcf;border:1px solid #383838;border-radius:20px;padding:6px 8px;white-space:nowrap}.check{width:22px;height:22px;border-radius:7px;border:1px solid #555;background:transparent;display:grid;place-items:center;font-size:12px}.done .check{background:#ddd;color:#111;border-color:#ddd}
+.btn{border:1px solid #3a3a3a;background:#202020;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:700;letter-spacing:.04em}.btn.primary{background:#e8e8e8;color:#111;border-color:#e8e8e8}.btn:active{transform:scale(.98)}.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.timer{font-size:54px;letter-spacing:-.06em;font-weight:750;text-align:center;padding:15px 0 5px;font-variant-numeric:tabular-nums}.timerlabel{text-align:center;color:#999;font-size:11px;margin-bottom:16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.92);backdrop-filter:blur(18px);border-top:1px solid #282828;display:flex;justify-content:center;gap:5px}
+.tab{background:transparent;border:0;color:#777;padding:9px 13px;border-radius:10px;font-size:10px;font-weight:750;letter-spacing:.08em}.tab.active{background:#242424;color:#fff}
+.page{display:none}.page.active{display:block}.pageintro{padding:27px 0 18px}.pageintro h1{font-size:32px;letter-spacing:-.05em;margin:8px 0}.pageintro p{font-size:13px;color:#999;margin:0}
+canvas{width:100%;height:330px;display:block;background:radial-gradient(circle at center,#1d1d1d,#101010 70%);border:1px solid #303030;border-radius:14px;touch-action:manipulation}
+.aimhud{display:flex;justify-content:space-between;gap:10px;margin:12px 0;color:#aaa;font-size:11px}.aimhud strong{color:#fff;font-size:16px;display:block;margin-top:4px}
+.soundgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.soundkey{min-height:92px;background:linear-gradient(145deg,#222,#151515);border:1px solid #383838;border-radius:13px;font-size:12px;font-weight:750;letter-spacing:.08em}.soundkey small{display:block;color:#888;font-size:9px;margin-top:7px;font-weight:500}
+.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:11px;color:#999}.field input{background:#101010;border:1px solid #333;border-radius:10px;padding:12px;color:#fff;width:100%}
+.mutednote{font-size:11px;line-height:1.6;color:#858585}.record{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #292929;font-size:12px}.record:last-child{border:0}
+.toast{position:fixed;top:calc(15px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:10px 15px;border-radius:30px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.toast.show{opacity:1}
+@media(max-width:700px){.app{padding-left:14px;padding-right:14px}.span8,.span4,.span6{grid-column:span 12}.hero{align-items:start}.date{font-size:10px}.tabs{gap:0}.tab{padding:10px 8px;font-size:9px}.bigstat{font-size:36px}.soundgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.app{padding-left:34px;padding-right:34px}.tasklist{grid-template-columns:1fr 1fr}.tasklist .task:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">FORTNITE <span>/ PRO HUB</span></div><div class="live">● PERSONAL DASHBOARD</div></header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div><div class="eyebrow">COMPETITIVE TOOLKIT</div><h1>Play with<br>purpose.</h1><p>Твой личный центр тренировок и прогресса.</p></div><div class="date" id="today"></div></div>
+ <div class="grid">
+  <article class="card span8"><div class="cardhead"><h2>Today's progress</h2><span class="subtle" id="progressLabel">0 / 5 completed</span></div><div class="statrow"><div><div class="bigstat" id="progressPct">0%</div><div class="statlabel">ТРЕНИРОВКА ВЫПОЛНЕНА</div></div><div><div class="bigstat" id="streak">0</div><div class="statlabel">ДНЕЙ С ОТМЕТКАМИ</div></div></div><div class="progress"><i id="progressBar"></i></div></article>
+  <article class="card span4"><div class="cardhead"><h2>Quick focus</h2><span class="subtle">SESSION</span></div><div class="timer" id="quickTimer">20:00</div><div class="timerlabel" id="timerLabel">AIM TRAINING</div><div class="btnrow" style="justify-content:center"><button class="btn primary" id="timerStart">START</button><button class="btn" id="timerReset">RESET</button></div></article>
+  <article class="card span12"><div class="cardhead"><h2>Training schedule</h2><span class="subtle">NO WARM-UP</span></div><div class="tasklist" id="homeTasks"></div></article>
+  <article class="card span6"><div class="cardhead"><h2>Performance note</h2><span class="subtle">DEVICE</span></div><div class="bigstat" style="font-size:24px">Keep it smooth.</div><p class="mutednote">Закрой лишние приложения, играй без зарядки при перегреве и используй доступный в Fortnite режим производительности. Приложение не меняет настройки игры.</p></article>
+  <article class="card span6"><div class="cardhead"><h2>Personal best</h2><span class="subtle">AIM LAB</span></div><div class="bigstat" id="homeBest">—</div><div class="statlabel">ПОПАДАНИЙ ЗА 30 СЕКУНД</div></article>
+ </div>
+</section>
+
+<section id="training" class="page">
+ <div class="pageintro"><div class="eyebrow">ROUTINE / DAILY</div><h1>Training.</h1><p>Отмечай выполненные блоки. Прогресс сохраняется на устройстве.</p></div>
+ <div class="card"><div class="cardhead"><h2>Твоя программа</h2><button class="btn" id="resetDay">RESET DAY</button></div><div class="tasklist" id="trainingTasks"></div><p class="mutednote" style="margin-top:14px">Ranked — оставшееся время после тренировочных блоков. Это ориентир, а не обязательный таймер.</p></div>
+</section>
+
+<section id="aim" class="page">
+ <div class="pageintro"><div class="eyebrow">MECHANICS / AIM</div><h1>Aim Lab.</h1><p>Нажимай на появляющиеся цели. Тест длится 30 секунд.</p></div>
+ <div class="card"><div class="aimhud"><div>HITS<strong id="hits">0</strong></div><div>TIME<strong id="aimTime">30s</strong></div><div>BEST<strong id="aimBest">—</strong></div><div>ACCURACY<strong id="accuracy">—</strong></div></div><canvas id="aimCanvas" width="900" height="500" aria-label="Aim training target area"></canvas><div class="btnrow" style="margin-top:13px"><button class="btn primary" id="aimStart">START 30 SEC</button><button class="btn" id="aimReset">RESET</button></div><p class="mutednote">Тренажёр работает отдельно от Fortnite и не взаимодействует с игровым процессом.</p></div>
+</section>
+
+<section id="sound" class="page">
+ <div class="pageintro"><div class="eyebrow">AUDIO / DESK</div><h1>Sound room.</h1><p>Звуки клавиатуры для атмосферы и тренировок.</p></div>
+ <div class="card"><div class="cardhead"><h2>Mechanical keys</h2><span class="subtle">TAP TO PLAY</span></div><div class="soundgrid" id="soundGrid"></div><div class="field"><label for="volume">VOLUME</label><input id="volume" type="range" min="0" max="100" value="35"></div><p class="mutednote">Звуки воспроизводятся только при нажатии на кнопки здесь. iPadOS не позволяет этому веб-приложению отслеживать касания внутри Fortnite.</p></div>
+</section>
+
+<section id="stats" class="page">
+ <div class="pageintro"><div class="eyebrow">ANALYTICS / YOU</div><h1>Your stats.</h1><p>Твоя история тренировок и личные рекорды.</p></div>
+ <div class="grid">
+  <article class="card span6"><div class="cardhead"><h2>Training blocks</h2></div><div class="bigstat" id="totalDone">0</div><div class="statlabel">ВСЕГО ВЫПОЛНЕНО</div></article>
+  <article class="card span6"><div class="cardhead"><h2>Aim record</h2></div><div class="bigstat" id="statsBest">—</div><div class="statlabel">ПОПАДАНИЙ / 30 СЕКУНД</div></article>
+  <article class="card span12"><div class="cardhead"><h2>Recent activity</h2><span class="subtle">LOCAL HISTORY</span></div><div id="history"></div></article>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <div class="pageintro"><div class="eyebrow">PREFERENCES / APP</div><h1>Settings.</h1><p>Персонализация твоего PRO HUB.</p></div>
+ <div class="card">
+  <div class="field"><label for="playerName">PLAYER TAG</label><input id="playerName" maxlength="24" placeholder="Например, YOURNAME"></div>
+  <div class="field"><label for="aimDuration">QUICK FOCUS TIMER (MINUTES)</label><input id="aimDuration" type="number" min="1" max="120" value="20"></div>
+  <div class="btnrow"><button class="btn primary" id="saveSettings">SAVE SETTINGS</button><button class="btn" id="exportData">EXPORT DATA</button></div>
+  <p class="mutednote" style="margin-top:16px">Данные хранятся локально в браузере этого устройства. Экспортируй резервную копию перед очисткой данных Safari.</p>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="cardhead"><h2>About</h2><span class="subtle">V1.0</span></div><p class="mutednote">FORTNITE PRO HUB — независимый фанатский тренировочный помощник. Не связан с Epic Games и не является официальным продуктом Fortnite.</p></div>
+</section>
+</main>
+</div>
+
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-page="home">HOME</button><button class="tab" data-page="training">TRAIN</button><button class="tab" data-page="aim">AIM</button><button class="tab" data-page="sound">SOUND</button><button class="tab" data-page="stats">STATS</button><button class="tab" data-page="settings">SETUP</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const defaultTasks=[["🎯","Аим","20 МИН"],["⚡","ПИС","20 МИН"],["▦","Редактор","20 МИН"],["◎","Дополнительный аим","25 МИН"],["✦","Аим + редактор","5 МИН"]];
+let state=JSON.parse(localStorage.getItem("fph_state")||"{}");
+state.days=state.days||{};state.history=state.history||[];state.best=state.best||0;state.total=state.total||0;state.player=state.player||"PLAYER";state.focus=state.focus||20;
+let completed=state.days[todayKey()]||[];
+function save(){state.days[todayKey()]=completed;localStorage.setItem("fph_state",JSON.stringify(state));}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1700)}
+function renderTasks(){
+ const markup=defaultTasks.map((t,i)=>`<div class="task ${completed.includes(i)?"done":""}"><div class="taskicon">${t[0]}</div><div><div class="taskname">${t[1]}</div><div class="tasktime">ТРЕНИРОВОЧНЫЙ БЛОК</div></div><div class="taskright"><span class="pill">${t[2]}</span><button class="check" data-task="${i}" aria-label="Отметить ${t[1]}">${completed.includes(i)?"✓":""}</button></div></div>`).join("");
+ $("#homeTasks").innerHTML=markup;$("#trainingTasks").innerHTML=markup;
+ document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{let n=+b.dataset.task;completed=completed.includes(n)?completed.filter(x=>x!==n):[...completed,n];state.total++;save();renderTasks();renderProgress();});
+}
+function renderProgress(){
+ let pct=Math.round(completed.length/defaultTasks.length*100);
+ $("#progressPct").textContent=pct+"%";$("#progressLabel").textContent=`${completed.length} / ${defaultTasks.length} completed`;$("#progressBar").style.width=pct+"%";
+ let dates=Object.keys(state.days).filter(k=>state.days[k]?.length);$("#streak").textContent=dates.length;
+ $("#totalDone").textContent=state.total;$("#homeBest").textContent=state.best||"—";$("#aimBest").textContent=state.best||"—";$("#statsBest").textContent=state.best||"—";
+}
+function renderHistory(){let h=state.history.slice(-8).reverse();$("#history").innerHTML=h.length?h.map(x=>`<div class="record"><span>${x.label}</span><strong>${x.value}</strong></div>`).join(""):'<p class="mutednote">Пока нет записей. Запусти Aim Lab или отметь тренировку.</p>'}
+$("#today").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===b.dataset.page));if(b.dataset.page==="stats"){renderProgress();renderHistory();}});
+$("#resetDay").onclick=()=>{if(confirm("Сбросить отметки за сегодня?")){completed=[];save();renderTasks();renderProgress();}};
+let focusLeft=state.focus*60,focusInterval=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function drawTimer(){$("#quickTimer").textContent=fmt(focusLeft)}
+$("#timerStart").onclick=()=>{if(focusInterval){clearInterval(focusInterval);focusInterval=null;$("#timerStart").textContent="RESUME";return}$("#timerStart").textContent="PAUSE";focusInterval=setInterval(()=>{focusLeft=Math.max(0,focusLeft-1);drawTimer();if(!focusLeft){clearInterval(focusInterval);focusInterval=null;$("#timerStart").textContent="START";toast("Фокус-сессия завершена");}},1000)};
+$("#timerReset").onclick=()=>{clearInterval(focusInterval);focusInterval=null;focusLeft=state.focus*60;drawTimer();$("#timerStart").textContent="START"};
+// Aim trainer
+const canvas=$("#aimCanvas"),ctx=canvas.getContext("2d");let target=null,hits=0,shots=0,remaining=30,aimInterval=null,aimRunning=false;
+function spawn(){let r=24+Math.random()*12;target={x:r+Math.random()*(canvas.width-2*r),y:r+Math.random()*(canvas.height-2*r),r};}
+function paint(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle="#252525";ctx.lineWidth=1;for(let x=0;x<canvas.width;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke()}for(let y=0;y<canvas.height;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}if(target){ctx.beginPath();ctx.arc(target.x,target.y,target.r,0,Math.PI*2);ctx.fillStyle="#dedede";ctx.fill();ctx.beginPath();ctx.arc(target.x,target.y,target.r*.68,0,Math.PI*2);ctx.fillStyle="#777";ctx.fill();ctx.beginPath();ctx.arc(target.x,target.y,target.r*.34,0,Math.PI*2);ctx.fillStyle="#151515";ctx.fill();}}
+function updateAim(){ $("#hits").textContent=hits;$("#aimTime").textContent=remaining+"s";$("#accuracy").textContent=shots?Math.round(hits/shots*100)+"%":"—";$("#aimBest").textContent=state.best||"—"; }
+function stopAim(){clearInterval(aimInterval);aimInterval=null;aimRunning=false;target=null;paint();$("#aimStart").textContent="PLAY AGAIN";state.best=Math.max(state.best,hits);if(hits>0){state.history.push({label:new Date().toLocaleDateString("ru-RU")+" · Aim Lab",value:hits+" hits"});save();renderProgress();renderHistory()}updateAim();toast("Сессия завершена: "+hits+" попаданий")}
+$("#aimStart").onclick=()=>{if(aimRunning)return;hits=0;shots=0;remaining=30;aimRunning=true;spawn();paint();updateAim();$("#aimStart").textContent="RUNNING";aimInterval=setInterval(()=>{remaining--;updateAim();if(remaining<=0)stopAim()},1000)};
+$("#aimReset").onclick=()=>{if(aimInterval)clearInterval(aimInterval);aimInterval=null;aimRunning=false;hits=0;shots=0;remaining=30;target=null;paint();updateAim();$("#aimStart").textContent="START 30 SEC"};
+canvas.addEventListener("pointerdown",e=>{if(!aimRunning)return;let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;shots++;if(target&&Math.hypot(x-target.x,y-target.y)<=target.r){hits++;spawn()}updateAim();paint()});
+paint();updateAim();
+// Sound room - synthesized key clicks
+let audioCtx=null;function clickSound(kind){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();let now=audioCtx.currentTime,vol=Number($("#volume").value)/100*.12;let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=kind==="BLUE"?"square":"triangle";osc.frequency.setValueAtTime(kind==="BLUE"?1250:kind==="BROWN"?760:950,now);osc.frequency.exponentialRampToValueAtTime(180,now+.035);gain.gain.setValueAtTime(vol,now);gain.gain.exponentialRampToValueAtTime(.001,now+.045);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.05)}catch(e){toast("Audio недоступно в этом браузере")}}
+["BLUE","RED","BROWN","SPACE","ENTER","BACKSPACE"].forEach(k=>{let b=document.createElement("button");b.className="soundkey";b.innerHTML=k+`<small>${k==="BLUE"?"CLICKY":k==="RED"?"LINEAR":k==="BROWN"?"TACTILE":"KEY SOUND"}</small>`;b.onclick=()=>clickSound(k);$("#soundGrid").appendChild(b)});
+$("#playerName").value=state.player;$("#aimDuration").value=state.focus;
+$("#saveSettings").onclick=()=>{state.player=$("#playerName").value.trim()||"PLAYER";state.focus=Math.max(1,Math.min(120,Number($("#aimDuration").value)||20));save();focusLeft=state.focus*60;drawTimer();toast("Настройки сохранены")};
+$("#exportData").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fortnite-pro-hub-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Резервная копия подготовлена")};
+renderTasks();renderProgress();renderHistory();drawTimer();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
